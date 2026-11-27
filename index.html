@@ -1,235 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IELTS Master — Học từ vựng</title>
-  <style>
-    :root {
-      --blue: #2563eb;
-      --blue-dark: #1e40af;
-      --blue-light: #dbeafe;
-      --ink: #102033;
-      --muted: #64748b;
-      --bg: #f4f7fb;
-      --white: #ffffff;
-      --green: #16a34a;
-      --red: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .shell { display: grid; grid-template-columns: 245px 1fr; min-height: 100vh; }
-    aside { background: var(--blue-dark); color: white; padding: 28px 18px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; margin: 0 10px 34px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: white; color: var(--blue); }
-    nav { display: grid; gap: 8px; }
-    nav button { border: 0; border-radius: 10px; padding: 13px 14px; color: #dbeafe; background: transparent; text-align: left; font-weight: 700; }
-    nav button.active, nav button:hover { background: rgba(255,255,255,.14); color: white; }
-    main { padding: 30px 38px 50px; max-width: 1200px; width: 100%; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    h1 { font-size: 28px; margin: 0 0 6px; }
-    .subtitle { color: var(--muted); }
-    .streak { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; font-weight: 800; color: var(--blue); }
-    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 22px; }
-    .stat { background: white; border-radius: 16px; padding: 18px; border: 1px solid #e7edf5; }
-    .stat strong { display: block; font-size: 24px; color: var(--blue); margin-top: 5px; }
-    .stat span { color: var(--muted); font-size: 14px; }
-    .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
-    .card { background: white; border: 1px solid #e7edf5; border-radius: 18px; padding: 22px; }
-    .card h2 { font-size: 18px; margin: 0 0 16px; }
-    .band-list { display: grid; gap: 10px; }
-    .band { display: grid; grid-template-columns: 55px 1fr 70px; align-items: center; gap: 12px; }
-    .band-label { color: white; background: var(--blue); border-radius: 9px; padding: 8px; text-align: center; font-weight: 800; }
-    .progress { height: 9px; background: #eaf0f7; border-radius: 99px; overflow: hidden; }
-    .progress i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
-    .band-count { color: var(--muted); font-size: 13px; text-align: right; }
-    .lesson { border: 1px solid #e7edf5; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
-    .lesson-top { display: flex; justify-content: space-between; font-weight: 800; }
-    .lesson small { color: var(--muted); }
-    .primary { border: 0; border-radius: 10px; padding: 12px 16px; background: var(--blue); color: white; font-weight: 800; }
-    .hidden { display: none !important; }
-
-    .flashcard-area { max-width: 760px; margin: 0 auto; }
-    .flashcard { min-height: 330px; border-radius: 22px; background: white; border: 2px solid #dbeafe; display: grid; place-items: center; text-align: center; padding: 40px; box-shadow: 0 18px 50px rgba(37,99,235,.10); }
-    .word { font-size: 44px; color: var(--blue-dark); font-weight: 900; }
-    .phonetic { color: var(--muted); margin: 8px 0 18px; }
-    .meaning { font-size: 23px; }
-    .example { color: var(--muted); margin-top: 12px; }
-    .card-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
-    .card-actions button { border: 1px solid #dbe3ef; background: white; border-radius: 10px; padding: 11px 18px; font-weight: 800; }
-
-    .quiz-card { max-width: 680px; margin: 0 auto; }
-    .options { display: grid; gap: 10px; margin-top: 18px; }
-    .option { text-align: left; border: 1px solid #dbe3ef; background: white; border-radius: 12px; padding: 14px; }
-    .option.correct { border-color: var(--green); background: #ecfdf5; }
-    .option.wrong { border-color: var(--red); background: #fef2f2; }
-
-    @media (max-width: 900px) {
-      .shell { grid-template-columns: 1fr; }
-      aside { position: sticky; top: 0; z-index: 10; padding: 12px; }
-      .brand { display: none; }
-      nav { grid-template-columns: repeat(3,1fr); }
-      nav button { text-align: center; }
-      main { padding: 22px 16px; }
-      .stats { grid-template-columns: repeat(2,1fr); }
-      .grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155eef"><title>IELTS Học Vui — Từ vựng & Kỹ năng</title>
+<style>
+:root{--blue:#155eef;--navy:#123b82;--pale:#edf4ff;--ink:#172b4d;--muted:#667085;--bg:#f5f8fc;--line:#e4eaf2;--green:#138a55;--red:#c43232;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.sidebar{background:linear-gradient(180deg,#123b82,#155eef);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh}.logo{font-size:19px;font-weight:850;margin:3px 8px 26px;display:flex;align-items:center;gap:10px}.logo b{background:#fff;color:var(--blue);border-radius:11px;width:36px;height:36px;display:grid;place-items:center}.nav{display:grid;gap:6px}.nav button{color:#eaf1ff;background:transparent;border:0;text-align:left;padding:11px 12px;border-radius:10px;font-weight:700}.nav button:hover,.nav button.active{background:#ffffff24;color:#fff}.sidebar-note{position:absolute;bottom:20px;left:20px;right:20px;color:#d9e7ff;font-size:12px}.main{max-width:1280px;width:100%;margin:auto;padding:28px 34px 60px}.page{display:none}.page.active{display:block}.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.header h1{font-size:28px;line-height:1.2;margin:0 0 5px}.muted{color:var(--muted)}.badge{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--navy);font-weight:750}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #18396508}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat small{color:var(--muted)}.stat strong{display:block;color:var(--blue);font-size:25px;margin-top:3px}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.panel h2{font-size:19px;margin:0 0 12px}.primary,.secondary,.danger{border:0;border-radius:10px;padding:10px 15px;font-weight:750}.primary{background:var(--blue);color:#fff}.secondary{background:var(--pale);color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.toolbar input{flex:1;min-width:190px}.word-list{display:grid;gap:10px}.word-item{display:grid;grid-template-columns:1.1fr 1.1fr 2fr auto;gap:12px;align-items:center;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:12px}.word-item b{color:var(--navy);font-size:17px}.word-item small{color:var(--muted)}.topic{font-size:11px;background:var(--pale);color:var(--navy);padding:4px 8px;border-radius:99px;white-space:nowrap}.flash{max-width:760px;margin:20px auto;text-align:center;min-height:280px;display:grid;place-items:center;border:2px solid #d5e4ff;background:linear-gradient(140deg,#fff,#f3f7ff);border-radius:22px;padding:30px}.flash-word{font-size:42px;font-weight:850;color:var(--navy)}.flash-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.progress-text{text-align:center;color:var(--muted)}.question{font-size:19px;font-weight:750}.answers{display:grid;gap:9px;margin:14px 0}.answer{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px;text-align:left}.answer:hover{border-color:var(--blue)}.good{background:#e8f7ef!important;border-color:var(--green)!important}.bad{background:#fff0f0!important;border-color:var(--red)!important}.passage{font-size:16px;line-height:1.8}.passage p{margin:10px 0}.divider{height:1px;background:var(--line);margin:16px 0}.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match{padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px;text-align:left}.match.selected{outline:2px solid var(--blue);background:var(--pale)}.match.done{opacity:.45;text-decoration:line-through}.prompt{font-size:22px;font-weight:800;color:var(--navy)}.timer{font-size:32px;font-weight:850;color:var(--blue)}.notice{background:#fff8e6;border:1px solid #f5df9c;padding:12px 14px;border-radius:11px;color:#755513;font-size:13px}.result{font-weight:750;margin-top:10px}.footer-note{font-size:12px;color:var(--muted);margin-top:16px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;z-index:5;padding:9px}.logo{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px;font-size:13px}.sidebar-note{display:none}.main{padding:20px 14px 40px}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.word-item{grid-template-columns:1fr auto}.word-item .definition{grid-column:1/3}.header h1{font-size:24px}}
+</style>
 </head>
-<body>
-  <div class="shell">
-    <aside>
-      <div class="brand"><span class="brand-mark">I8</span> IELTS Master</div>
-      <nav>
-        <button class="active" data-page="home">🏠 Tổng quan</button>
-        <button data-page="flashcard">🗂️ Thẻ từ vựng</button>
-        <button data-page="quiz">✍️ Luyện trắc nghiệm</button>
-      </nav>
-    </aside>
-
-    <main>
-      <section id="home">
-        <div class="topbar">
-          <div><h1>Xin chào, chiến binh IELTS! 👋</h1><div class="subtitle">Chinh phục band điểm của bạn từng ngày</div></div>
-          <div class="streak">🔥 Chuỗi 7 ngày</div>
-        </div>
-        <div class="stats">
-          <div class="stat"><span>Từ đã học</span><strong id="learnedCount">24</strong></div>
-          <div class="stat"><span>Đã thành thạo</span><strong id="masteredCount">8</strong></div>
-          <div class="stat"><span>Điểm kiểm tra</span><strong id="scoreCount">0</strong></div>
-          <div class="stat"><span>Mục tiêu</span><strong>Band 8</strong></div>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <h2>Lộ trình band điểm</h2>
-            <div class="band-list">
-              <div class="band"><div class="band-label">0–3</div><div class="progress"><i style="width:100%"></i></div><div class="band-count">50 từ</div></div>
-              <div class="band"><div class="band-label">4–5</div><div class="progress"><i style="width:70%"></i></div><div class="band-count">100 từ</div></div>
-              <div class="band"><div class="band-label">5–6</div><div class="progress"><i style="width:40%"></i></div><div class="band-count">150 từ</div></div>
-              <div class="band"><div class="band-label">6–7</div><div class="progress"><i style="width:20%"></i></div><div class="band-count">200 từ</div></div>
-              <div class="band"><div class="band-label">7–8</div><div class="progress"><i style="width:8%"></i></div><div class="band-count">250 từ</div></div>
-            </div>
-          </div>
-          <div class="card">
-            <h2>Bài học hôm nay</h2>
-            <div class="lesson"><div class="lesson-top"><span>Giáo dục</span><span>10 từ</span></div><small>Từ vựng chủ đề Education</small></div>
-            <div class="lesson"><div class="lesson-top"><span>Môi trường</span><span>12 từ</span></div><small>Từ vựng chủ đề Environment</small></div>
-            <button class="primary" id="startLearning">Bắt đầu học</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="flashcard" class="hidden">
-        <div class="topbar"><div><h1>Thẻ từ vựng</h1><div class="subtitle">Lật thẻ để xem nghĩa và ví dụ</div></div></div>
-        <div class="flashcard-area">
-          <div class="flashcard" id="flashcardBox">
-            <div><div class="word" id="word">Enhance</div><div class="phonetic" id="phonetic">/ɪnˈhɑːns/</div><div class="meaning hidden" id="meaning">Làm tăng, nâng cao</div><div class="example hidden" id="example">“The course enhances students’ critical thinking.”</div></div>
-          </div>
-          <div class="card-actions">
-            <button id="hearWord">🔊 Nghe phát âm</button>
-            <button id="flipCard">🔄 Lật thẻ</button>
-            <button id="rememberWord" class="primary">✓ Đã thuộc</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="quiz" class="hidden">
-        <div class="topbar"><div><h1>Luyện trắc nghiệm</h1><div class="subtitle">Chọn nghĩa đúng nhất</div></div></div>
-        <div class="card quiz-card">
-          <h2 id="question">Từ “enhance” có nghĩa là gì?</h2>
-          <div class="options" id="options"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const words = [
-      { word: 'Enhance', phonetic: '/ɪnˈhɑːns/', meaning: 'Làm tăng, nâng cao', example: 'The course enhances students’ critical thinking.', options: ['Làm tăng, nâng cao', 'Hạn chế', 'Phân tích', 'Bỏ qua'] },
-      { word: 'Acute', phonetic: '/əˈkjuːt/', meaning: 'Sắc bén, cấp tính', example: 'She has an acute awareness of social issues.', options: ['Gián tiếp', 'Sắc bén, cấp tính', 'Chậm chạp', 'Thông thường'] },
-      { word: 'Allocate', phonetic: '/ˈæləkeɪt/', meaning: 'Phân bổ', example: 'The government allocates funds to education.', options: ['Thu thập', 'Phân bổ', 'Loại bỏ', 'Chi tiêu quá mức'] },
-      { word: 'Pivotal', phonetic: '/ˈpɪvətl/', meaning: 'Quan trọng then chốt', example: 'Technology plays a pivotal role in modern life.', options: ['Không quan trọng', 'Quan trọng then chốt', 'Tạm thời', 'Thường xuyên'] }
-    ];
-
-    let learned = Number(localStorage.getItem('ieltsLearned') || 24);
-    let mastered = Number(localStorage.getItem('ieltsMastered') || 8);
-    let index = 0;
-
-    function saveStats() {
-      document.getElementById('learnedCount').textContent = learned;
-      document.getElementById('masteredCount').textContent = mastered;
-      localStorage.setItem('ieltsLearned', learned);
-      localStorage.setItem('ieltsMastered', mastered);
-    }
-    saveStats();
-
-    document.querySelectorAll('nav button').forEach(button => {
-      button.addEventListener('click', () => {
-        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-        button.classList.add('active');
-        document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-        document.getElementById(button.dataset.page).classList.remove('hidden');
-      });
-    });
-
-    document.getElementById('startLearning').addEventListener('click', () => document.querySelector('[data-page="flashcard"]').click());
-
-    function renderWord() {
-      const item = words[index];
-      document.getElementById('word').textContent = item.word;
-      document.getElementById('phonetic').textContent = item.phonetic;
-      document.getElementById('meaning').textContent = item.meaning;
-      document.getElementById('example').textContent = '“' + item.example + '”';
-      document.getElementById('meaning').classList.add('hidden');
-      document.getElementById('example').classList.add('hidden');
-    }
-
-    document.getElementById('flipCard').addEventListener('click', () => {
-      document.getElementById('meaning').classList.toggle('hidden');
-      document.getElementById('example').classList.toggle('hidden');
-    });
-
-    document.getElementById('hearWord').addEventListener('click', () => {
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(words[index].word);
-      utterance.lang = 'en-US';
-      speechSynthesis.speak(utterance);
-    });
-
-    document.getElementById('rememberWord').addEventListener('click', () => {
-      learned++; mastered++;
-      saveStats();
-      index = (index + 1) % words.length;
-      renderWord();
-    });
-
-    let quizIndex = 0;
-    function renderQuiz() {
-      const item = words[quizIndex];
-      document.getElementById('question').textContent = `Từ “${item.word}” có nghĩa là gì?`;
-      const options = document.getElementById('options');
-      options.innerHTML = '';
-      item.options.forEach(answer => {
-        const button = document.createElement('button');
-        button.className = 'option';
-        button.textContent = answer;
-        button.addEventListener('click', () => {
-          if (button.dataset.answered) return;
-          button.dataset.answered = 'true';
-          if (answer === item.meaning) {
-            button.classList.add('correct');
-            document.getElementById('scoreCount').textContent = Number(document.getElementById('scoreCount').textContent) + 1;
-          } else {
-            button.classList.add('wrong');
-          }
-          setTimeout(() => { quizIndex = (quizIndex + 1) % words.length; renderQuiz(); }, 800);
-        });
-        options.appendChild(button);
-      });
-    }
-    renderQuiz();
-  </script>
-</body>
-</html>
+<body><div class="layout">
+<aside class="sidebar"><div class="logo"><b>I8</b> IELTS Học Vui</div><nav class="nav">
+<button class="active" data-page="home">🏠 Tổng quan</button><button data-page="vocab">📚 Kho từ</button><button data-page="flashcards">🃏 Flashcard</button><button data-page="reading">📖 Reading</button><button data-page="listening">🎧 Listening</button><button data-page="speaking">🎙️ Speaking</button><button data-page="games">🎮 Trò chơi</button>
+</nav><div class="sidebar-note">Học đều mỗi ngày — tiến bộ từng bước đến mục tiêu của bạn.</div></aside>
+<main class="main">
+<section id="home" class="page active"><div class="header"><div><h1>Chào bạn! Sẵn sàng luyện IELTS chưa? 👋</h1><div class="muted">Học từ vựng theo chủ đề, kết hợp luyện đủ kỹ năng.</div></div><span class="badge">🔵 Lộ trình cá nhân</span></div>
+<div class="stats"><div class="stat"><small>Từ đã ôn</small><strong id="learnedStat">0</strong></div><div class="stat"><small>Từ đã đánh dấu thuộc</small><strong id="knownStat">0</strong></div><div class="stat"><small>Điểm quiz đúng</small><strong id="scoreStat">0</strong></div><div class="stat"><small>Hoạt động hôm nay</small><strong id="activityStat">0</strong></div></div>
+<div class="cols"><div class="panel"><h2>Học theo kỹ năng</h2><p class="muted">Từ vựng nền tảng và bài luyện tập ngắn do website biên soạn.</p><div class="toolbar"><button class="primary jump" data-target="vocab">Mở kho từ</button><button class="secondary jump" data-target="reading">Luyện Reading</button><button class="secondary jump" data-target="listening">Luyện Listening</button><button class="secondary jump" data-target="speaking">Luyện Speaking</button></div><div class="notice">Nội dung bài đọc, câu nghe và câu hỏi là bài luyện tập tự biên soạn theo chủ đề IELTS phổ biến; không phải đề thi IELTS chính thức.</div></div><div class="panel"><h2>Mục tiêu hôm nay</h2><p>Ôn 5 từ mới, làm một bài đọc và nói trong 1 phút về một chủ đề quen thuộc.</p><div class="divider"></div><p class="muted">Tiến độ được lưu trên thiết bị/trình duyệt này.</p><button class="secondary" id="resetProgress">Đặt lại tiến độ</button></div></div>
+<div class="footer-note">Bộ từ khởi đầu được tuyển chọn để học tập. Website chưa có 8.000 mục từ; hãy mở rộng bằng dữ liệu có nguồn và được biên tập/kiểm chứng.</div></section>
+<section id="vocab" class="page"><div class="header"><div><h1>Kho từ vựng</h1><div class="muted">Tra nghĩa tiếng Việt, ví dụ và nghe phát âm.</div></div></div><div class="toolbar"><input id="searchWord" placeholder="Tìm từ, nghĩa hoặc chủ đề…"><select id="topicFilter"><option value="all">Tất cả chủ đề</option></select></div><div id="wordList" class="word-list"></div></section>
+<section id="flashcards" class="page"><div class="header"><div><h1>Flashcard</h1><div class="muted">Nhớ nghĩa trước khi lật thẻ; đánh dấu từ đã thuộc.</div></div></div><div class="progress-text" id="flashProgress"></div><div class="flash panel"><div><div class="topic" id="flashTopic">IELTS</div><div id="flashWord" class="flash-word"></div><div id="flashPron" class="muted"></div><div id="flashBack" class="hidden"><h2 id="flashMeaning"></h2><p id="flashExample" class="muted"></p></div></div></div><div class="flash-controls"><button class="secondary" id="speakWord">🔊 Nghe từ</button><button class="secondary" id="flip">Lật thẻ</button><button class="danger" id="notKnown">Ôn lại</button><button class="primary" id="markKnown">Đã thuộc ✓</button></div></section>
+<section id="reading" class="page"><div class="header"><div><h1>Reading — Môi trường đô thị</h1><div class="muted">Đọc đoạn văn ngắn, sau đó trả lời câu hỏi.</div></div><span class="badge">Bài luyện tập</span></div><div class="cols"><article class="panel passage"><h2>Green Spaces in Growing Cities</h2><p>As cities expand, public parks and community gardens are becoming increasingly valuable. They provide residents with places to exercise, relax and meet their neighbours. Trees can also offer shade and help reduce the urban heat island effect, in which built-up areas become warmer than nearby rural regions.</p><p>However, creating green spaces requires careful planning. Land in city centres is expensive, and local authorities must balance the demand for housing, transport and recreation. Some projects invite residents to help design and maintain shared gardens. This can strengthen a sense of community, although it does not remove the need for long-term funding and professional care.</p><p>Researchers argue that access matters as much as the total area of green space. A large park may be difficult to use if it is far from public transport or unsafe to reach on foot. For this reason, planners increasingly consider the distribution, accessibility and quality of parks when assessing urban wellbeing.</p></article><div class="panel"><h2>Câu hỏi đọc hiểu</h2><div id="readingQuestion" class="question"></div><div id="readingAnswers" class="answers"></div><div id="readingResult" class="result"></div><button class="secondary" id="nextReading">Câu tiếp theo →</button></div></div><div class="footer-note">Gợi ý: chú ý từ nối như “however”, “although” và tìm ý chính thay vì dịch từng từ.</div></section>
+<section id="listening" class="page"><div class="header"><div><h1>Listening — Thông báo ở thư viện</h1><div class="muted">Nghe đoạn ngắn rồi điền thông tin còn thiếu.</div></div><span class="badge">Nghe bằng giọng máy</span></div><div class="panel"><p>Nhấn phát để nghe thông báo tiếng Anh. Bạn có thể nghe lại trước khi trả lời.</p><button class="primary" id="playListening">▶ Phát đoạn nghe</button> <button class="secondary" id="stopListening">Dừng</button><div class="divider"></div><div class="question" id="listeningQuestion"></div><div class="toolbar"><input id="listenAnswer" placeholder="Nhập câu trả lời bằng tiếng Anh"><button class="secondary" id="checkListening">Kiểm tra</button><button class="secondary" id="nextListening">Câu tiếp theo</button></div><div id="listeningResult" class="result"></div><p class="footer-note">Tính năng phát âm dùng giọng đọc có sẵn trên thiết bị/trình duyệt; giọng đọc có thể khác nhau.</p></div></section>
+<section id="speaking" class="page"><div class="header"><div><h1>Speaking — Luyện nói</h1><div class="muted">Chọn đề, chuẩn bị ý và tự nói thành tiếng.</div></div><span class="badge">Part 2 practice</span></div><div class="panel"><div class="topic">ĐỀ LUYỆN NÓI</div><p class="prompt" id="speakingPrompt"></p><p id="speakingHints" class="muted"></p><div class="toolbar"><button class="primary" id="newPrompt">Đổi đề</button><button class="secondary" id="startTimer">Bắt đầu 1 phút</button><button class="secondary" id="stopTimer">Dừng</button><span class="timer" id="timer">01:00</span></div><div class="divider"></div><h2>Khung gợi ý</h2><p>1. Trả lời trực tiếp câu hỏi · 2. Nêu thời gian/địa điểm · 3. Kể chi tiết hoặc ví dụ · 4. Giải thích cảm xúc/lý do.</p><label for="speakingNotes"><b>Ghi chú của bạn</b></label><textarea id="speakingNotes" rows="4" style="width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px" placeholder="Ghi từ khóa, không cần viết cả bài..."></textarea><p class="footer-note">Trang hỗ trợ luyện tập và tự ghi chú; không tự chấm phát âm hay thay thế đánh giá của giáo viên.</p></div></section>
+<section id="games" class="page"><div class="header"><div><h1>Trò chơi từ vựng</h1><div class="muted">Chọn từ tiếng Anh, sau đó chọn nghĩa tương ứng.</div></div><button class="secondary" id="newGame">Ván mới</button></div><div class="panel"><div id="gameMessage" class="result">Chọn một ô từ, rồi chọn ô nghĩa phù hợp.</div><div class="game-grid" id="gameGrid"></div></div><div class="panel" style="margin-top:15px"><h2>Thử thách nhanh</h2><p id="gameQuizQuestion" class="question"></p><div id="gameQuizAnswers" class="answers"></div><div id="gameQuizResult" class="result"></div><button class="secondary" id="nextGameQuiz">Câu tiếp theo</button></div></section>
+</main></div>
+<script>
+const words=[
+{word:'benefit',pron:'/ˈbenɪfɪt/',meaning:'lợi ích; có lợi cho',topic:'Education',example:'Regular reading benefits learners of all ages.'},
+{word:'challenge',pron:'/ˈtʃælɪndʒ/',meaning:'thách thức; thử thách',topic:'Work',example:'Finding affordable housing is a major challenge.'},
+{word:'contribute',pron:'/kənˈtrɪbjuːt/',meaning:'đóng góp; góp phần',topic:'Environment',example:'Public transport can contribute to cleaner air.'},
+{word:'decline',pron:'/dɪˈklaɪn/',meaning:'sự suy giảm; suy giảm',topic:'Society',example:'The area has seen a decline in local employment.'},
+{word:'evidence',pron:'/ˈevɪdəns/',meaning:'bằng chứng; minh chứng',topic:'Education',example:'The report provides evidence of improved outcomes.'},
+{word:'factor',pron:'/ˈfæktər/',meaning:'yếu tố; nhân tố',topic:'Society',example:'Cost is an important factor in people’s decisions.'},
+{word:'impact',pron:'/ˈɪmpækt/',meaning:'tác động; ảnh hưởng',topic:'Environment',example:'Tourism can have a lasting impact on local communities.'},
+{word:'improve',pron:'/ɪmˈpruːv/',meaning:'cải thiện; làm tốt hơn',topic:'Health',example:'Daily exercise may improve mental wellbeing.'},
+{word:'increase',pron:'/ɪnˈkriːs/',meaning:'tăng; sự gia tăng',topic:'Technology',example:'The number of online courses continues to increase.'},
+{word:'maintain',pron:'/meɪnˈteɪn/',meaning:'duy trì; bảo dưỡng',topic:'Environment',example:'It is costly to maintain older public buildings.'},
+{word:'opportunity',pron:'/ˌɒpəˈtjuːnəti/',meaning:'cơ hội',topic:'Work',example:'Internships give graduates an opportunity to gain experience.'},
+{word:'policy',pron:'/ˈpɒləsi/',meaning:'chính sách; quy định',topic:'Society',example:'The new policy aims to reduce food waste.'},
+{word:'reduce',pron:'/rɪˈdjuːs/',meaning:'giảm; cắt giảm',topic:'Environment',example:'Cycling can reduce traffic congestion.'},
+{word:'reliable',pron:'/rɪˈlaɪəbl/',meaning:'đáng tin cậy; ổn định',topic:'Technology',example:'Reliable data is essential for sound research.'},
+{word:'significant',pron:'/sɪɡˈnɪfɪkənt/',meaning:'đáng kể; quan trọng',topic:'Education',example:'Early education can make a significant difference.'},
+{word:'sustainable',pron:'/səˈsteɪnəbl/',meaning:'bền vững',topic:'Environment',example:'Cities are searching for sustainable energy sources.'},
+{word:'variety',pron:'/vəˈraɪəti/',meaning:'sự đa dạng; nhiều loại',topic:'Food',example:'A varied diet can provide essential nutrients.'},
+{word:'access',pron:'/ˈækses/',meaning:'khả năng tiếp cận; quyền truy cập',topic:'Education',example:'Many students need access to a quiet study space.'},
+{word:'approach',pron:'/əˈprəʊtʃ/',meaning:'cách tiếp cận; phương pháp',topic:'Education',example:'The school adopted a practical approach to science.'},
+{word:'available',pron:'/əˈveɪləbl/',meaning:'có sẵn; sẵn có',topic:'Technology',example:'Further information is available on the university website.'}
+];
+const readQs=[
+{q:'Theo bài đọc, cây xanh trong thành phố có thể giúp gì?',a:['Giảm hiệu ứng đảo nhiệt đô thị','Loại bỏ hoàn toàn ô nhiễm','Làm giảm giá nhà'],correct:0},
+{q:'Vì sao việc tạo không gian xanh ở trung tâm thành phố khó khăn?',a:['Thiếu người muốn sử dụng công viên','Đất đắt và phải cân bằng nhiều nhu cầu','Cây không thể phát triển trong thành phố'],correct:1},
+{q:'Theo đoạn cuối, yếu tố nào quan trọng bên cạnh tổng diện tích công viên?',a:['Khả năng tiếp cận và chất lượng','Số lượng cửa hàng xung quanh','Tuổi của các tòa nhà'],correct:0}
+];
+const listenQs=[
+{script:'The library workshop will take place on Thursday at half past two in Room 14. Please bring a notebook.',q:'Vào thứ Năm, buổi hướng dẫn bắt đầu lúc mấy giờ? (viết bằng chữ số, ví dụ 2:30)',answers:['2:30','14:30','half past two']},
+{script:'The community garden is open from eight in the morning until six in the evening, except on Mondays.',q:'Khu vườn đóng cửa vào ngày nào?',answers:['monday','on monday']},
+{script:'For the history course, students should read chapter five before the first class.',q:'Sinh viên cần đọc chương số mấy?',answers:['5','five','chapter five']}
+];
+const prompts=[['Describe a useful skill you learned.','When you learned it · who helped you · how you use it · why it is useful'],['Describe a place in your city you enjoy visiting.','Where it is · when you go there · what you do · why you like it'],['Describe a person who has influenced you.','Who the person is · how you know them · what they did · how they influenced you']];
+const $=id=>document.getElementById(id);let state=JSON.parse(localStorage.getItem('ieltsStudyState')||'{"reviewed":[],"known":[],"score":0,"activity":0}');let fi=0,readI=0,listenI=0,promptI=0,timerId=null,seconds=60,selected=null,matched=[];let gq=0;
+function save(){localStorage.setItem('ieltsStudyState',JSON.stringify(state));updateStats()}function updateStats(){$('learnedStat').textContent=state.reviewed.length;$('knownStat').textContent=state.known.length;$('scoreStat').textContent=state.score;$('activityStat').textContent=state.activity}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='flashcards')renderFlash();if(id==='games')newMatchGame()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('.jump').forEach(b=>b.onclick=()=>showPage(b.dataset.target));
+function speak(text,lang='en-US'){if(!('speechSynthesis'in window)){alert('Trình duyệt chưa hỗ trợ phát giọng đọc.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang;speechSynthesis.speak(u)}
+function renderWords(){let q=$('searchWord').value.toLowerCase(),topic=$('topicFilter').value;let list=words.filter(w=>(topic==='all'||w.topic===topic)&&[w.word,w.meaning,w.topic].some(x=>x.toLowerCase().includes(q)));$('wordList').innerHTML=list.map(w=>`<div class="word-item"><div><b>${w.word}</b><br><small>${w.pron}</small></div><div><span class="topic">${w.topic}</span></div><div class="definition">${w.meaning}<br><small>“${w.example}”</small></div><button class="secondary" data-say="${w.word}">🔊</button></div>`).join('')||'<div class="panel">Không tìm thấy từ phù hợp.</div>';document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
+[...new Set(words.map(w=>w.topic))].sort().forEach(t=>{let o=document.createElement('option');o.value=t;o.textContent=t;$('topicFilter').append(o)});$('searchWord').oninput=renderWords;$('topicFilter').onchange=renderWords;renderWords();
+function renderFlash(){let w=words[fi%words.length];$('flashWord').textContent=w.word;$('flashPron').textContent=w.pron+' · '+w.topic;$('flashTopic').textContent=w.topic;$('flashMeaning').textContent=w.meaning;$('flashExample').textContent='Ví dụ: “'+w.example+'”';$('flashBack').classList.add('hidden');$('flashProgress').textContent=`Thẻ ${(fi%words.length)+1} / ${words.length}`}
+$('flip').onclick=()=>$('flashBack').classList.toggle('hidden');$('speakWord').onclick=()=>speak(words[fi%words.length].word);function nextFlash(known){let w=words[fi%words.length];if(!state.reviewed.includes(w.word))state.reviewed.push(w.word);if(known&&!state.known.includes(w.word))state.known.push(w.word);state.activity++;save();fi=(fi+1)%words.length;renderFlash()}$('markKnown').onclick=()=>nextFlash(true);$('notKnown').onclick=()=>nextFlash(false);
+function renderReading(){let x=readQs[readI%readQs.length];$('readingQuestion').textContent=x.q;$('readingResult').textContent='';$('readingAnswers').innerHTML=x.a.map((a,i)=>`<button class="answer" data-i="${i}">${a}</button>`).join('');document.querySelectorAll('#readingAnswers .answer').forEach(b=>b.onclick=()=>{if(document.querySelector('#readingAnswers .good,#readingAnswers .bad'))return;let ok=+b.dataset.i===x.correct;b.classList.add(ok?'good':'bad');if(!ok)document.querySelectorAll('#readingAnswers .answer')[x.correct].classList.add('good');$('readingResult').textContent=ok?'Chính xác!':'Chưa đúng — xem đáp án được tô xanh.';if(ok){state.score++;state.activity++;save()}})}$('nextReading').onclick=()=>{readI++;renderReading()};renderReading();
+function renderListening(){let x=listenQs[listenI%listenQs.length];$('listeningQuestion').textContent=x.q;$('listenAnswer').value='';$('listeningResult').textContent=''}$('playListening').onclick=()=>speak(listenQs[listenI%listenQs.length].script);$('stopListening').onclick=()=>speechSynthesis.cancel();$('checkListening').onclick=()=>{let ans=$('listenAnswer').value.trim().toLowerCase().replace(/\s+/g,' '),x=listenQs[listenI%listenQs.length],ok=x.answers.some(a=>ans===a);$('listeningResult').textContent=ok?'Đúng rồi!':'Thử nghe lại và chú ý thông tin chính nhé.';if(ok){state.score++;state.activity++;save()}};$('nextListening').onclick=()=>{listenI++;renderListening()};renderListening();
+function renderPrompt(){$('speakingPrompt').textContent=prompts[promptI%prompts.length][0];$('speakingHints').textContent=prompts[promptI%prompts.length][1]}$('newPrompt').onclick=()=>{promptI++;renderPrompt()};renderPrompt();function displayTimer(){$('timer').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`}$('startTimer').onclick=()=>{clearInterval(timerId);seconds=60;displayTimer();timerId=setInterval(()=>{if(seconds>0){seconds--;displayTimer()}else{clearInterval(timerId);state.activity++;save()}},1000)};$('stopTimer').onclick=()=>clearInterval(timerId);
+function newMatchGame(){selected=null;matched=[];$('gameMessage').textContent='Chọn một ô từ tiếng Anh rồi chọn nghĩa tương ứng.';let set=[...words].sort(()=>Math.random()-.5).slice(0,5),items=[...set.map((w,i)=>({text:w.word,id:i,type:'word'})),...set.map((w,i)=>({text:w.meaning,id:i,type:'meaning'})).sort(()=>Math.random()-.5)];$('gameGrid').innerHTML=items.map((x,i)=>`<button class="match" data-id="${x.id}" data-type="${x.type}" data-index="${i}">${x.text}</button>`).join('');document.querySelectorAll('.match').forEach(b=>b.onclick=()=>selectMatch(b))}function selectMatch(b){if(b.classList.contains('done'))return;if(!selected){selected=b;b.classList.add('selected');return}if(selected===b){b.classList.remove('selected');selected=null;return}if(selected.dataset.type===b.dataset.type){selected.classList.remove('selected');selected=b;b.classList.add('selected');return}if(selected.dataset.id===b.dataset.id){selected.classList.add('done');b.classList.add('done');matched.push(b.dataset.id);$('gameMessage').textContent=matched.length===5?'Xuất sắc! Bạn đã ghép đúng tất cả.':'Đúng cặp! Tiếp tục nào.';if(matched.length===5){state.activity++;save()}}else{$('gameMessage').textContent='Chưa khớp — thử lại nhé.';setTimeout(()=>{$('gameMessage').textContent='Chọn một ô từ tiếng Anh rồi chọn nghĩa tương ứng.'},900)}selected.classList.remove('selected');selected=null}$('newGame').onclick=newMatchGame;newMatchGame();
+function renderGameQuiz(){let item=words[gq%words.length],opts=[item.meaning,...words.filter(w=>w.word!==item.word).sort(()=>Math.random()-.5).slice(0,3).map(w=>w.meaning)].sort(()=>Math.random()-.5);$('gameQuizQuestion').textContent=`“${item.word}” có nghĩa gần nhất là gì?`;$('gameQuizResult').textContent='';$('gameQuizAnswers').innerHTML=opts.map(a=>`<button class="answer">${a}</button>`).join('');document.querySelectorAll('#gameQuizAnswers .answer').forEach(b=>b.onclick=()=>{if(document.querySelector('#gameQuizAnswers .good,#gameQuizAnswers .bad'))return;let ok=b.textContent===item.meaning;b.classList.add(ok?'good':'bad');if(!ok)[...document.querySelectorAll('#gameQuizAnswers .answer')].find(x=>x.textContent===item.meaning).classList.add('good');$('gameQuizResult').textContent=ok?'Chính xác!':'Chưa đúng, đáp án đúng đã được đánh dấu.';if(ok){state.score++;state.activity++;save()}})}$('nextGameQuiz').onclick=()=>{gq++;renderGameQuiz()};renderGameQuiz();
+$('resetProgress').onclick=()=>{if(confirm('Bạn muốn xóa tiến độ đã lưu trên trình duyệt này?')){state={reviewed:[],known:[],score:0,activity:0};save()}};updateStats();
+</script></body></html>
