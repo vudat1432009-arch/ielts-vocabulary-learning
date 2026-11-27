@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Master — Học từ vựng</title>
+  <style>
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1e40af;
+      --blue-light: #dbeafe;
+      --ink: #102033;
+      --muted: #64748b;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { display: grid; grid-template-columns: 245px 1fr; min-height: 100vh; }
+    aside { background: var(--blue-dark); color: white; padding: 28px 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; margin: 0 10px 34px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: white; color: var(--blue); }
+    nav { display: grid; gap: 8px; }
+    nav button { border: 0; border-radius: 10px; padding: 13px 14px; color: #dbeafe; background: transparent; text-align: left; font-weight: 700; }
+    nav button.active, nav button:hover { background: rgba(255,255,255,.14); color: white; }
+    main { padding: 30px 38px 50px; max-width: 1200px; width: 100%; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    .subtitle { color: var(--muted); }
+    .streak { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; font-weight: 800; color: var(--blue); }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 22px; }
+    .stat { background: white; border-radius: 16px; padding: 18px; border: 1px solid #e7edf5; }
+    .stat strong { display: block; font-size: 24px; color: var(--blue); margin-top: 5px; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+    .card { background: white; border: 1px solid #e7edf5; border-radius: 18px; padding: 22px; }
+    .card h2 { font-size: 18px; margin: 0 0 16px; }
+    .band-list { display: grid; gap: 10px; }
+    .band { display: grid; grid-template-columns: 55px 1fr 70px; align-items: center; gap: 12px; }
+    .band-label { color: white; background: var(--blue); border-radius: 9px; padding: 8px; text-align: center; font-weight: 800; }
+    .progress { height: 9px; background: #eaf0f7; border-radius: 99px; overflow: hidden; }
+    .progress i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
+    .band-count { color: var(--muted); font-size: 13px; text-align: right; }
+    .lesson { border: 1px solid #e7edf5; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .lesson-top { display: flex; justify-content: space-between; font-weight: 800; }
+    .lesson small { color: var(--muted); }
+    .primary { border: 0; border-radius: 10px; padding: 12px 16px; background: var(--blue); color: white; font-weight: 800; }
+    .hidden { display: none !important; }
+
+    .flashcard-area { max-width: 760px; margin: 0 auto; }
+    .flashcard { min-height: 330px; border-radius: 22px; background: white; border: 2px solid #dbeafe; display: grid; place-items: center; text-align: center; padding: 40px; box-shadow: 0 18px 50px rgba(37,99,235,.10); }
+    .word { font-size: 44px; color: var(--blue-dark); font-weight: 900; }
+    .phonetic { color: var(--muted); margin: 8px 0 18px; }
+    .meaning { font-size: 23px; }
+    .example { color: var(--muted); margin-top: 12px; }
+    .card-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+    .card-actions button { border: 1px solid #dbe3ef; background: white; border-radius: 10px; padding: 11px 18px; font-weight: 800; }
+
+    .quiz-card { max-width: 680px; margin: 0 auto; }
+    .options { display: grid; gap: 10px; margin-top: 18px; }
+    .option { text-align: left; border: 1px solid #dbe3ef; background: white; border-radius: 12px; padding: 14px; }
+    .option.correct { border-color: var(--green); background: #ecfdf5; }
+    .option.wrong { border-color: var(--red); background: #fef2f2; }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: sticky; top: 0; z-index: 10; padding: 12px; }
+      .brand { display: none; }
+      nav { grid-template-columns: repeat(3,1fr); }
+      nav button { text-align: center; }
+      main { padding: 22px 16px; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><span class="brand-mark">I8</span> IELTS Master</div>
+      <nav>
+        <button class="active" data-page="home">🏠 Tổng quan</button>
+        <button data-page="flashcard">🗂️ Thẻ từ vựng</button>
+        <button data-page="quiz">✍️ Luyện trắc nghiệm</button>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="home">
+        <div class="topbar">
+          <div><h1>Xin chào, chiến binh IELTS! 👋</h1><div class="subtitle">Chinh phục band điểm của bạn từng ngày</div></div>
+          <div class="streak">🔥 Chuỗi 7 ngày</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Từ đã học</span><strong id="learnedCount">24</strong></div>
+          <div class="stat"><span>Đã thành thạo</span><strong id="masteredCount">8</strong></div>
+          <div class="stat"><span>Điểm kiểm tra</span><strong id="scoreCount">0</strong></div>
+          <div class="stat"><span>Mục tiêu</span><strong>Band 8</strong></div>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h2>Lộ trình band điểm</h2>
+            <div class="band-list">
+              <div class="band"><div class="band-label">0–3</div><div class="progress"><i style="width:100%"></i></div><div class="band-count">50 từ</div></div>
+              <div class="band"><div class="band-label">4–5</div><div class="progress"><i style="width:70%"></i></div><div class="band-count">100 từ</div></div>
+              <div class="band"><div class="band-label">5–6</div><div class="progress"><i style="width:40%"></i></div><div class="band-count">150 từ</div></div>
+              <div class="band"><div class="band-label">6–7</div><div class="progress"><i style="width:20%"></i></div><div class="band-count">200 từ</div></div>
+              <div class="band"><div class="band-label">7–8</div><div class="progress"><i style="width:8%"></i></div><div class="band-count">250 từ</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Bài học hôm nay</h2>
+            <div class="lesson"><div class="lesson-top"><span>Giáo dục</span><span>10 từ</span></div><small>Từ vựng chủ đề Education</small></div>
+            <div class="lesson"><div class="lesson-top"><span>Môi trường</span><span>12 từ</span></div><small>Từ vựng chủ đề Environment</small></div>
+            <button class="primary" id="startLearning">Bắt đầu học</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="flashcard" class="hidden">
+        <div class="topbar"><div><h1>Thẻ từ vựng</h1><div class="subtitle">Lật thẻ để xem nghĩa và ví dụ</div></div></div>
+        <div class="flashcard-area">
+          <div class="flashcard" id="flashcardBox">
+            <div><div class="word" id="word">Enhance</div><div class="phonetic" id="phonetic">/ɪnˈhɑːns/</div><div class="meaning hidden" id="meaning">Làm tăng, nâng cao</div><div class="example hidden" id="example">“The course enhances students’ critical thinking.”</div></div>
+          </div>
+          <div class="card-actions">
+            <button id="hearWord">🔊 Nghe phát âm</button>
+            <button id="flipCard">🔄 Lật thẻ</button>
+            <button id="rememberWord" class="primary">✓ Đã thuộc</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="hidden">
+        <div class="topbar"><div><h1>Luyện trắc nghiệm</h1><div class="subtitle">Chọn nghĩa đúng nhất</div></div></div>
+        <div class="card quiz-card">
+          <h2 id="question">Từ “enhance” có nghĩa là gì?</h2>
+          <div class="options" id="options"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const words = [
+      { word: 'Enhance', phonetic: '/ɪnˈhɑːns/', meaning: 'Làm tăng, nâng cao', example: 'The course enhances students’ critical thinking.', options: ['Làm tăng, nâng cao', 'Hạn chế', 'Phân tích', 'Bỏ qua'] },
+      { word: 'Acute', phonetic: '/əˈkjuːt/', meaning: 'Sắc bén, cấp tính', example: 'She has an acute awareness of social issues.', options: ['Gián tiếp', 'Sắc bén, cấp tính', 'Chậm chạp', 'Thông thường'] },
+      { word: 'Allocate', phonetic: '/ˈæləkeɪt/', meaning: 'Phân bổ', example: 'The government allocates funds to education.', options: ['Thu thập', 'Phân bổ', 'Loại bỏ', 'Chi tiêu quá mức'] },
+      { word: 'Pivotal', phonetic: '/ˈpɪvətl/', meaning: 'Quan trọng then chốt', example: 'Technology plays a pivotal role in modern life.', options: ['Không quan trọng', 'Quan trọng then chốt', 'Tạm thời', 'Thường xuyên'] }
+    ];
+
+    let learned = Number(localStorage.getItem('ieltsLearned') || 24);
+    let mastered = Number(localStorage.getItem('ieltsMastered') || 8);
+    let index = 0;
+
+    function saveStats() {
+      document.getElementById('learnedCount').textContent = learned;
+      document.getElementById('masteredCount').textContent = mastered;
+      localStorage.setItem('ieltsLearned', learned);
+      localStorage.setItem('ieltsMastered', mastered);
+    }
+    saveStats();
+
+    document.querySelectorAll('nav button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+        document.getElementById(button.dataset.page).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('startLearning').addEventListener('click', () => document.querySelector('[data-page="flashcard"]').click());
+
+    function renderWord() {
+      const item = words[index];
+      document.getElementById('word').textContent = item.word;
+      document.getElementById('phonetic').textContent = item.phonetic;
+      document.getElementById('meaning').textContent = item.meaning;
+      document.getElementById('example').textContent = '“' + item.example + '”';
+      document.getElementById('meaning').classList.add('hidden');
+      document.getElementById('example').classList.add('hidden');
+    }
+
+    document.getElementById('flipCard').addEventListener('click', () => {
+      document.getElementById('meaning').classList.toggle('hidden');
+      document.getElementById('example').classList.toggle('hidden');
+    });
+
+    document.getElementById('hearWord').addEventListener('click', () => {
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(words[index].word);
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+    });
+
+    document.getElementById('rememberWord').addEventListener('click', () => {
+      learned++; mastered++;
+      saveStats();
+      index = (index + 1) % words.length;
+      renderWord();
+    });
+
+    let quizIndex = 0;
+    function renderQuiz() {
+      const item = words[quizIndex];
+      document.getElementById('question').textContent = `Từ “${item.word}” có nghĩa là gì?`;
+      const options = document.getElementById('options');
+      options.innerHTML = '';
+      item.options.forEach(answer => {
+        const button = document.createElement('button');
+        button.className = 'option';
+        button.textContent = answer;
+        button.addEventListener('click', () => {
+          if (button.dataset.answered) return;
+          button.dataset.answered = 'true';
+          if (answer === item.meaning) {
+            button.classList.add('correct');
+            document.getElementById('scoreCount').textContent = Number(document.getElementById('scoreCount').textContent) + 1;
+          } else {
+            button.classList.add('wrong');
+          }
+          setTimeout(() => { quizIndex = (quizIndex + 1) % words.length; renderQuiz(); }, 800);
+        });
+        options.appendChild(button);
+      });
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
